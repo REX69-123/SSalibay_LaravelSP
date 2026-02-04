@@ -16,21 +16,27 @@
                 <thead class="bg-light">
                     <tr>
                         <th class="ps-4">Name</th>
+                        <th>Email</th>
                         <th>Course</th>
-                        <th>Year</th>
                         <th class="text-end pe-4">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td class="ps-4 fw-medium">John Doe</td>
-                        <td>BS Information Technology</td>
-                        <td><span class="badge bg-info-subtle text-info border border-info-subtle">3rd Year</span></td>
-                        <td class="text-end pe-4">
-                            <x-button :href="route('students.show')" type="outline-secondary">View</x-button>
-                            <x-button :href="route('students.edit')" type="warning">Edit</x-button>
-                        </td>
-                    </tr>
+                    @forelse($students as $student)
+                        <tr>
+                            <td class="ps-4 fw-medium">{{ $student->name }}</td>
+                            <td>{{ $student->email }}</td>
+                            <td>{{ $student->course }}</td>
+                            <td class="text-end pe-4">
+                                <a href="{{ route('students.show', $student->id) }}" class="btn btn-outline-secondary btn-sm">View</a>
+                                <a href="{{ route('students.edit', $student->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">No students found in the directory.</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
